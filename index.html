@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我選了電視盒：三輪整理｜W10 動畫簡報</title>
+<link rel="stylesheet" href="reveal/dist/reveal.css">
+<style>
+  :root{
+    --ink:#07161C; --fg:#E9F3F3; --acc:#2FD9C4; --dim:#93ADB2;
+    --panel:rgba(233,243,243,.055);
+    --line:rgba(233,243,243,.16);
+    --line2:rgba(233,243,243,.3);
+  }
+  html,body{ background:var(--ink); margin:0; }
+  .reveal{ font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif; color:var(--fg); }
+
+  .reveal .slides > section.pg{
+    flex-direction:column; overflow:hidden;
+    height:900px !important; box-sizing:border-box;
+    padding:46px 96px 32px; text-align:left;
+    background:
+      radial-gradient(52% 62% at 84% 38%, rgba(47,217,196,.13), transparent 72%),
+      var(--ink);
+  }
+
+  .reveal .slides > section.pg.present{ display:flex !important; }
+
+  .hd{ display:flex; justify-content:space-between; align-items:center;
+       flex:0 0 auto; padding-bottom:10px; margin-bottom:18px;
+       border-bottom:1px solid var(--line); }
+  .tag{ font-size:36px; line-height:1.2; letter-spacing:.14em; color:var(--acc); font-weight:600; }
+  .tag::before{ content:""; display:inline-block; width:44px; height:2px;
+                background:var(--acc); vertical-align:middle; margin-right:18px; }
+  .pno{ font-size:36px; line-height:1.2; color:var(--dim); letter-spacing:.08em;
+        font-variant-numeric:tabular-nums; }
+
+  .main{ flex:1 1 auto; display:flex; flex-direction:column; justify-content:center; min-height:0; }
+  .ft{ flex:0 0 auto; display:flex; justify-content:space-between; align-items:center;
+       border-top:1px solid var(--line); padding-top:10px; margin-top:14px;
+       font-size:36px; line-height:1.2; color:var(--dim); letter-spacing:.04em; }
+
+  h1.t{ font-size:72px; line-height:1.12; font-weight:800; letter-spacing:-.02em; margin:0; color:var(--fg); }
+  .hero{ font-size:104px; line-height:1.05; font-weight:800; letter-spacing:-.02em; margin:0; color:var(--fg); }
+  .mark{ color:var(--acc); }
+
+  .who{ font-size:46px; line-height:1.45; color:var(--fg); margin:0 0 34px; font-weight:500; }
+  .why{ font-size:42px; line-height:1.5; color:var(--dim); margin:26px 0 0; }
+  .hl{ color:var(--fg); font-weight:700; border-bottom:4px solid var(--acc); padding-bottom:1px; }
+
+  .lbl{ font-size:36px; line-height:1.2; font-weight:700; color:var(--acc); letter-spacing:.08em; margin:0; }
+  .lbl::before{ content:""; display:inline-block; width:8px; height:8px; border-radius:50%;
+                background:var(--acc); margin-right:14px; vertical-align:middle; }
+  .note{ font-size:38px; line-height:1.5; color:var(--dim); margin:0; }
+
+  .art{ justify-self:center; width:520px; flex:0 0 auto; }
+  .art img{ width:100%; height:auto; display:block; border-radius:18px; border:1px solid var(--line2); box-shadow:0 10px 40px rgba(0,0,0,.35); }
+
+  .p1grid{ display:grid; grid-template-columns:1fr 560px; align-items:center; gap:60px; width:100%; }
+  .copy{ min-width:0; }
+
+  .quote{ font-size:58px; line-height:1.4; font-weight:700; letter-spacing:-.01em; margin:0; color:var(--fg); }
+  .quote.sm{ font-size:48px; line-height:1.45; font-weight:600; }
+  .divider{ height:1px; background:var(--line2); margin:38px 0; }
+
+  .board{ display:grid; gap:14px; }
+  .board.row4{ grid-template-columns:repeat(4,1fr); }
+  .board.col2{ grid-template-columns:repeat(2,1fr); }
+  .panel{
+    position:relative; background:var(--panel); border:1px solid var(--line);
+    border-radius:12px; padding:12px 8px; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:10px; box-sizing:border-box;
+  }
+  .panel .pn{ position:absolute; top:6px; left:12px; font-size:36px; line-height:1.1;
+              color:var(--acc); font-weight:800; }
+  .panel svg{ width:64px; height:64px; color:var(--fg); }
+  .panel .pl{ font-size:36px; line-height:1.3; margin:0; text-align:center; color:var(--fg); }
+  .panel.mod{ border-color:var(--acc); border-width:2px; background:rgba(47,217,196,.1); }
+
+  .dim .panel{ opacity:.35; filter:grayscale(1); transition:opacity .45s ease, filter .45s ease, border-color .45s ease; }
+  .dim .panel.lit{ opacity:1; filter:none; background:rgba(47,217,196,.08); border-color:rgba(47,217,196,.45); }
+
+  .stamp{
+    position:absolute; top:8px; right:8px; transform:rotate(-7deg); z-index:5;
+    border:3px solid var(--acc); color:var(--acc); background:var(--ink);
+    font-size:36px; line-height:1.15; font-weight:900; letter-spacing:.12em;
+    padding:2px 10px 4px; white-space:nowrap; border-radius:6px;
+  }
+
+  .p3quote{ margin-top:22px; }
+  .takeaway{ font-size:36px; line-height:1.45; margin:0; color:var(--fg); font-weight:700; }
+  .p4grid{ display:grid; grid-template-columns:560px 1fr; gap:56px; align-items:start; }
+  .p4left{ min-width:0; }
+  .p4right{ min-width:0; }
+  .p4grid .panel{ min-height:150px; }
+  .note-line{ color:var(--fg); }
+  .p4right .ai{ margin-top:26px; }
+  .p4right .first{ margin-top:26px; }
+  .p4takeaway{ margin-top:24px; border-top:1px solid var(--line2); padding-top:16px; }
+
+  .roles{ display:flex; flex-direction:column; gap:16px; }
+  .role{ display:grid; grid-template-columns:150px 1fr; gap:24px; align-items:start; }
+  .role .rn{ font-size:40px; line-height:1.2; font-weight:800; color:var(--acc); letter-spacing:.06em; }
+  .role .rt{ font-size:38px; line-height:1.4; margin:0; font-weight:600; color:var(--fg); }
+  .role .re{ font-size:36px; line-height:1.35; margin:4px 0 0; color:var(--dim); }
+  .mini-wrap{ margin-top:18px; }
+  .mini-wrap .note{ font-size:36px; line-height:1.2; margin-bottom:8px; }
+  .board.mini{ gap:12px; }
+  .board.mini .panel{ padding:4px; gap:0; min-height:96px; border-radius:10px; }
+  .board.mini .panel svg{ width:44px; height:44px; }
+  .board.mini .panel .pl{ display:none; }
+  .board.mini .panel .pn{ font-size:36px; top:2px; left:8px; }
+
+  .cluster{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; align-items:stretch; }
+  .down{ text-align:center; font-size:40px; line-height:1; color:var(--acc); margin:14px 0 18px; }
+  .insight{ font-size:62px; line-height:1.3; font-weight:800; letter-spacing:-.015em; margin:8px 0 0; color:var(--fg); }
+  .hmw{ font-size:36px; line-height:1.55; margin:8px 0 0; color:var(--fg); }
+  .hmw .u{ border-bottom:3px solid var(--acc); padding-bottom:1px; }
+  .hmw-block{ margin-top:22px; }
+  .p7board .panel{ min-height:160px; }
+  .two{ display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:20px; }
+  .k{ font-size:36px; line-height:1.25; font-weight:700; color:var(--acc); letter-spacing:.06em; margin:0 0 4px; }
+  .v{ font-size:36px; line-height:1.45; margin:0; color:var(--fg); }
+  .v.dimtxt{ color:var(--dim); }
+  .next{ border-top:1px solid var(--line2); padding-top:12px; margin-top:16px; }
+  .next .v{ font-weight:800; }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+  <!-- 1 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">01　起點</div>
+      <div class="pno">1 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="p1grid">
+        <div class="art fragment" data-fragment-index="0">
+          <img src="圖/電視圖片.jpg" alt="我選的電視盒與電視情境">
+        </div>
+        <div class="copy">
+          <p class="who fragment" data-fragment-index="1">我是地表最強那間 AI 公司<br>前瞻應用中心的主管。</p>
+          <div class="pick fragment" data-fragment-index="2">
+            <h1 class="hero">我選了<span class="mark">電視盒</span></h1>
+            <p class="why">舊電視不用換新，<br>讓<span class="hl">長輩照原本習慣用</span>，<br><span class="hl">家人需要時</span>也能有 AI 協作。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft"><span>I3840 人機互動　W10</span><span>2026.11.30</span></div>
+    <aside class="notes">
+      這一頁 25 秒。順序：先出現電視盒照片，再出現我的身分，最後出現「我選了電視盒」和原因。
+      來源：材料/我的主管報告：讓 AI 住進電視盒.md 第一段、第五段。
+    </aside>
+  </section>
+
+  <!-- 2 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">02　去問（第一輪）</div>
+      <div class="pno">2 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="fragment" data-fragment-index="0">
+        <p class="lbl">我原本預判</p>
+        <p class="quote sm" style="margin-top:10px;">有人卡住時會想直接拔插頭，所以我先做了長按 10 秒安全關機的防護。</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="fragment" data-fragment-index="1">
+        <p class="lbl">小安說</p>
+        <p class="quote" style="margin-top:12px;">「我當下第一個想做的動作就是直接去拔插頭。」</p>
+      </div>
+    </div>
+
+    <div class="ft"><span>去問　AI 扮的小安</span><span>W7 島上</span></div>
+    <aside class="notes">
+      來源：W7 主管報告第五段（我想清楚的判斷，還沒問過人）；開發流程群島.pdf 第 5 章測試紀錄；W9 六頁簡報成品第 2 頁引用小安原話。
+      小安原話「我當下第一個想做的動作就是直接去拔插頭。」出自開發流程群島測試紀錄/W9 簡報引用。
+    </aside>
+  </section>
+
+  <!-- 3 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">03　去問、做出來（第二輪）</div>
+      <div class="pno">3 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="fragment" data-fragment-index="0" style="margin-top:-10px;">
+        <p class="lbl">我原本以為</p>
+        <p class="quote sm" style="margin-top:16px;">只有畫面不夠清楚，一定要搭配文字和口頭說明才能看懂。</p>
+      </div>
+
+      <div class="divider" style="margin:24px 0;"></div>
+
+      <div class="fragment" data-fragment-index="1" style="display:grid; grid-template-columns:430px 1fr; gap:32px; align-items:start;">
+        <img src="圖/W8-四格分鏡-完整圖.png" alt="W8 四格分鏡" style="width:100%; max-height:500px; object-fit:contain; border-radius:12px;">
+        <div>
+          <p class="lbl">同學實際反應</p>
+          <p class="quote sm" style="margin-top:14px; font-size:40px; line-height:1.45;">「因為這個畫面有點是的空白，有點看不出來真的是需要處理什麼事情」</p>
+          <p class="takeaway" style="margin-top:18px;">之後我才發現，要把手機也畫進去，別人才比較看得懂。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft"><span>去問、做出來　第二輪</span><span>W8 一位同學</span></div>
+    <aside class="notes">
+      來源：W8 研究員手冊第 4 步（第 1 格疑問原話）、第 7 步問題一（沒效的是第 1 格，下一版根據受訪者的反饋不需要改）。
+      原話「因為這個畫面有點是的空白，有點看不出來真的是需要處理什麼事情」出自 W8 手冊第 4 步。
+      這一輪方向沒有被推翻，但第 1 格畫面不夠清楚被指出。
+    </aside>
+  </section>
+
+  <!-- 4 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">04　給他用（第三輪）</div>
+      <div class="pno">4 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="p4grid" style="grid-template-columns:620px 1fr; gap:40px;">
+        <div class="p4left">
+          <p class="lbl">他畫的一天 / 電視前面</p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px;">
+            <img src="圖/W9-受訪者手繪-p1.png" alt="W9 受訪者畫的一天" style="width:100%; max-height:420px; object-fit:contain; border-radius:10px;">
+            <img src="圖/電視圖片.jpg" alt="電視與電視盒" style="width:100%; max-height:420px; object-fit:cover; border-radius:10px;">
+          </div>
+        </div>
+
+        <div class="p4right">
+          <div class="fragment" data-fragment-index="0">
+            <p class="lbl">我替 AI 開口說</p>
+            <p class="quote sm" style="margin-top:10px; font-size:40px;">「電視盒裡面有 AI 的時候，會跳一個像是一個小卡片出來，然後告訴你有 LINE 通知……」</p>
+          </div>
+
+          <div class="divider" style="margin:24px 0;"></div>
+
+          <div class="fragment" data-fragment-index="1">
+            <p class="lbl">他的第一句話</p>
+            <p class="quote" style="margin-top:10px; font-size:48px;">「就是很方便。那會跟這個一樣啊。知道就快速知道什麼訊息這樣好好？」</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="p4takeaway fragment" data-fragment-index="2">
+        <p class="takeaway">差最多的地方：小安腦補的是串流卡住、怕燒壞；我觀察到的外公其實看第 4 台、不看串流，這個擔心不會出現。</p>
+      </div>
+    </div>
+
+    <div class="ft"><span>給他用　第三輪</span><span>W9 電視前面</span></div>
+    <aside class="notes">
+      來源：W9 研究員手冊第 4 步（替 AI 說話、第一句話）；材料/上台被問的兩題.md。
+      「我替 AI 開口說」與「他的第一句話」需再確認是否為你要放的那一句（從 W9 手冊第 4 步擷取）。
+      W9 受訪者畫的一天圖檔需確認 p1/p2 哪張是「他一天」。
+    </aside>
+  </section>
+
+  <!-- 5 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">05　說清楚、想辦法</div>
+      <div class="pno">5 / 7</div>
+    </div>
+
+    <div class="main">
+      <p class="lbl fragment" data-fragment-index="0">三輪線索（使用者原話）</p>
+      <div class="cluster" style="margin-top:14px;">
+        <div class="panel fragment" data-fragment-index="0" style="min-height:150px; padding:18px 16px; align-items:flex-start; justify-content:flex-start;">
+          <p class="pl" style="text-align:left; font-size:30px; line-height:1.5;">W7 小安：「我當下第一個想做的動作就是直接去拔插頭。」</p>
+        </div>
+        <div class="panel fragment" data-fragment-index="1" style="min-height:150px; padding:18px 16px; align-items:flex-start; justify-content:flex-start;">
+          <p class="pl" style="text-align:left; font-size:30px; line-height:1.5;">W8 同學：「就我也感到就是就是看得精彩，然後突然被打斷，我就覺得心情就不太好了……」</p>
+        </div>
+        <div class="panel fragment" data-fragment-index="2" style="min-height:150px; padding:18px 16px; align-items:flex-start; justify-content:flex-start;">
+          <p class="pl" style="text-align:left; font-size:30px; line-height:1.5;">W9 受訪者：「萬一有人的時候怕忘記……那萬一忘記了，在啟動的時候還是會錄進去的。這是比較困擾的事情。」</p>
+        </div>
+      </div>
+
+      <div class="down fragment" data-fragment-index="3">↓</div>
+
+      <div class="fragment" data-fragment-index="3" style="margin-top:-18px;">
+        <p class="lbl">洞見</p>
+        <p class="insight" style="font-size:40px; margin-top:10px;">他其實不是不想要 AI 的便利，而是不想在沒注意或有客人來時失去對收音與狀態的掌握，因為怕忘記關掉會被錄進去、又怕每次開機都問會很煩。</p>
+      </div>
+
+      <div class="hmw-block fragment" data-fragment-index="4">
+        <p class="lbl">我們可以怎麼</p>
+        <p class="hmw">我們可以怎麼<span class="u">讓電視盒依照使用者的習慣與情境判斷提醒或收音，既守住隱私與可控性，又不會每次開機都被反覆詢問？</span></p>
+      </div>
+    </div>
+
+    <div class="ft"><span>說清楚、想辦法　第三輪收斂</span><span>5 / 7</span></div>
+    <aside class="notes">
+      來源：W9 研究員手冊第 6 步（洞見、HMW）；W8 手冊第 4/8 步；開發流程群島.pdf / W9 簡報第 2 頁。
+      三句原話分別來自 W7 小安、W8 同學、W9 受訪者（皆在材料中可查）。
+      洞見是我自己的判斷，原話只負責收斂線索。
+    </aside>
+  </section>
+
+  <!-- 6 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">06　回頭看</div>
+      <div class="pno">6 / 7</div>
+    </div>
+
+    <div class="main">
+      <h1 class="t" style="margin-bottom:20px;">三輪下來，我會了什麼</h1>
+
+      <div class="roles">
+        <div class="role fragment" data-fragment-index="0">
+          <div class="rn">夢想家</div>
+          <div>
+            <p class="rt">我會從日常習慣與顧慮裡，聽出他沒明講但其實很在意的隱私與狀態掌控不安。</p>
+            <p class="re" style="font-size:30px;">證據：W9《整理｜用起來的變化》「萬一有人的時候怕忘記……那萬一忘記了，在啟動的時候還是會錄進去的。」</p>
+          </div>
+        </div>
+
+        <div class="role fragment" data-fragment-index="1">
+          <div class="rn">設計師</div>
+          <div>
+            <p class="rt">我會透過實際訪談，找出新的細節方向，也看見哪些設計細節還需要補足和修改。</p>
+            <p class="re" style="font-size:30px;">證據：W8 第 4 步同學說「因為這個畫面有點是的空白，有點看不出來真的是需要處理什麼事情」；W9 第 6 步受訪者提到「每個家人都錄一段聲音，它可以根據你的……去判斷。你現在是 ABCD 的哪一位成員？」</p>
+          </div>
+        </div>
+
+        <div class="role fragment" data-fragment-index="2">
+          <div class="rn">工匠</div>
+          <div>
+            <p class="rt">我能把抽象的互動想法，做成現場可演練、看得到的畫面或流程。</p>
+            <p class="re" style="font-size:30px;">證據：W8/W9 四格分鏡與替 AI 開口的演練，把想法變成可看的流程與畫面。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft"><span>回頭看　三種角色</span><span>6 / 7</span></div>
+    <aside class="notes">
+      來源：W9 研究員手冊最後一頁「三輪回頭看」。
+      三個角色的證據分別來自 W9、W9、W8/W9。工匠證據可再補更具體的檔名/步驟。
+    </aside>
+  </section>
+
+  <!-- 7a -->
+  <section class="pg" data-auto-animate>
+    <div class="hd">
+      <div class="tag">07　回頭修改</div>
+      <div class="pno">7 / 7</div>
+    </div>
+
+    <div class="main">
+      <h1 class="t" style="margin-bottom:10px; margin-top:28px;">我改了第 <span class="mark">1</span> 格</h1>
+
+      <div class="board row4 p7board" style="gap:14px; margin-top:28px;">
+        <div class="panel" data-id="p1" style="min-height:170px; padding:46px 10px 8px;">
+          <span class="pn" style="font-size:30px;">1</span>
+          <p class="pl" style="font-size:28px; line-height:1.35;">看電視時突然要處理事情<br>（畫面空白看不懂）</p>
+        </div>
+        <div class="panel" data-id="p2" style="min-height:170px; padding:18px 10px;">
+          <span class="pn">2</span>
+          <p class="pl" style="font-size:30px; line-height:1.45;">AI 注意到通知</p>
+        </div>
+        <div class="panel" data-id="p3" style="min-height:170px; padding:18px 10px;">
+          <span class="pn">3</span>
+          <p class="pl" style="font-size:30px; line-height:1.45;">AI 彙報需要的資訊</p>
+        </div>
+        <div class="panel" data-id="p4" style="min-height:170px; padding:18px 10px;">
+          <span class="pn">4</span>
+          <p class="pl" style="font-size:30px; line-height:1.45;">省下操作時間，覺得方便</p>
+        </div>
+      </div>
+
+      <div class="next" style="margin-top:22px;">
+        <p class="k">上一版（第二輪分鏡）</p>
+        <p class="v" style="font-size:32px; font-weight:700;">先看原本第 1 格的問題。</p>
+      </div>
+    </div>
+
+    <div class="ft"><span>回頭修改　改第 1 格</span><span>7 / 7</span></div>
+    <aside class="notes">
+      來源：W8 四格分鏡；W8 手冊第 4 步。
+      先展示原本四格，再下一步變成修改後版本。
+    </aside>
+  </section>
+
+  <!-- 7b -->
+  <section class="pg" data-auto-animate>
+    <div class="hd">
+      <div class="tag">07　回頭修改</div>
+      <div class="pno">7 / 7</div>
+    </div>
+
+    <div class="main">
+      <h1 class="t" style="margin-bottom:10px; margin-top:28px;">我改了第 <span class="mark">1</span> 格</h1>
+
+      <div class="board row4 p7board" style="gap:14px; margin-top:28px;">
+        <div class="panel mod" data-id="p1" style="min-height:170px; padding:46px 10px 8px;">
+          <span class="pn" style="font-size:30px;">1</span>
+          <p class="pl" style="font-size:28px; line-height:1.35;">看電視時突然要處理事情，<br>畫面加上手機，<br>電視維持原本畫面</p>
+        </div>
+        <div class="panel" data-id="p2" style="min-height:170px; padding:18px 10px;">
+          <span class="pn">2</span>
+          <p class="pl" style="font-size:30px; line-height:1.45;">AI 注意到通知</p>
+        </div>
+        <div class="panel" data-id="p3" style="min-height:170px; padding:18px 10px;">
+          <span class="pn">3</span>
+          <p class="pl" style="font-size:30px; line-height:1.45;">AI 彙報需要的資訊</p>
+        </div>
+        <div class="panel" data-id="p4" style="min-height:170px; padding:18px 10px;">
+          <span class="pn">4</span>
+          <p class="pl" style="font-size:30px; line-height:1.45;">省下操作時間，覺得方便</p>
+        </div>
+      </div>
+
+      <div class="two" style="margin-top:8px; gap:24px;">
+        <div>
+          <p class="k">原本</p>
+          <p class="v" style="font-size:28px; line-height:1.3; font-weight:700;">看電視時突然要處理事情（畫面空白看不懂）</p>
+          <p class="k" style="margin-top:2px;">改成</p>
+          <p class="v" style="font-size:28px; line-height:1.3; font-weight:700;">看電視時突然要處理事情，畫面加上手機，電視維持原本畫面。</p>
+        </div>
+        <div>
+          <p class="k">理由（接 Q1）</p>
+          <p class="v" style="font-size:28px; line-height:1.3; font-weight:700;">因為小安的模擬會脫離真實情境（像腦補串流/燒壞），而且 W8 同學也覺得第 1 格畫面空白看不懂，所以第 1 格要改成更清楚、看得懂的真實情境。</p>
+          <div class="next fragment" data-fragment-index="0" style="margin-top:8px; padding-top:6px;">
+            <p class="k">主管的下一步</p>
+            <p class="v" style="font-size:28px; line-height:1.3; font-weight:700;">先把 DeepSeek Engram 看怎麼實際應用在記憶跟紀錄習慣上，也再看還有哪些其他技術需要補上；先找 DeepSeek 論文去確認怎麼實際應用。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft"><span>回頭修改　改第 1 格</span><span>7 / 7</span></div>
+    <aside class="notes">
+      來源：材料/上台被問的兩題.md（Q1、Q2）；W8 手冊第 4 步第 1 格原話。
+      理由接 Q1：小安模擬脫離真實情境（腦補串流/燒壞）＋W8 同學覺得第 1 格空白看不懂。
+      下一步對應 Q2（DeepSeek Engram / harness / 論文 / 其他技術）。
+    </aside>
+  </section>
+
+</div></div>
+<script src="reveal/dist/reveal.js"></script>
+<script src="reveal/dist/plugin/notes.js"></script>
+<script>
+  Reveal.initialize({
+    width:1600, height:900, margin:0, hash:true,
+    center:false, controls:false, progress:false,
+    transition:'fade', transitionSpeed:'fast',
+    autoAnimateDuration:0.9, autoAnimateEasing:'cubic-bezier(.6,.05,.2,1)',
+    plugins:[RevealNotes]
+  });
+</script>
+</body>
+</html>
